@@ -28,7 +28,7 @@ const AdminLogin = () => {
     }
   }, [resendTimer]);
 
-  // Step 1: Send OTP to WhatsApp
+  // Step 1: Send OTP to Email
   const handleSendOTP = async (e) => {
     e.preventDefault();
     setLoading(true);

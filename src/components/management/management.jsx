@@ -2881,63 +2881,13 @@ const StudentManagement = () => {
       )}
 
       {/* ── Document Full Preview Modal ── */}
-      {previewDocModal.open && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl shadow-2xl overflow-hidden w-full max-w-4xl max-h-[92vh] flex flex-col border border-gray-200">
-            {/* Header */}
-            <div className="px-6 py-4 bg-gradient-to-r from-[#BEC5AD] to-[#a8b096] flex items-center justify-between border-b border-gray-200 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0 pr-4">
-                {previewDocModal.isPdf ? (
-                  <span className="bg-red-600 text-white text-[11px] font-bold px-2 py-0.5 rounded shadow shrink-0">PDF</span>
-                ) : (
-                  <span className="bg-[#4F8CCF] text-white text-[11px] font-bold px-2 py-0.5 rounded shadow shrink-0">IMAGE</span>
-                )}
-                <h3 className="text-base font-bold text-gray-900 truncate" title={previewDocModal.title}>
-                  {previewDocModal.title}
-                </h3>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => window.open(previewDocModal.url, '_blank')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white/90 hover:bg-white text-gray-800 rounded-lg text-xs font-semibold shadow-sm transition-all cursor-pointer"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                  Open in New Tab
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewDocModal({ open: false, url: '', title: '', isPdf: false })}
-                  className="p-1.5 text-gray-700 hover:text-black hover:bg-black/10 rounded-lg transition-colors cursor-pointer"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Content Viewer */}
-            <div className="flex-1 bg-gray-100 p-2 sm:p-4 overflow-auto flex items-center justify-center min-h-[60vh] max-h-[78vh]">
-              {previewDocModal.isPdf ? (
-                <iframe
-                  src={`${previewDocModal.url}#toolbar=1`}
-                  title={previewDocModal.title}
-                  className="w-full h-[74vh] rounded-xl border border-gray-300 bg-white shadow-inner"
-                />
-              ) : (
-                <img
-                  src={previewDocModal.url}
-                  alt={previewDocModal.title}
-                  className="max-h-[74vh] max-w-full object-contain rounded-xl shadow-md bg-white"
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <DocumentViewerModal
+        isOpen={previewDocModal.open}
+        onClose={() => setPreviewDocModal({ open: false, url: "", title: "", isPdf: false })}
+        url={previewDocModal.url}
+        title={previewDocModal.title}
+        isPdf={previewDocModal.isPdf}
+      />
 
       <ToastContainer />
     </div>
