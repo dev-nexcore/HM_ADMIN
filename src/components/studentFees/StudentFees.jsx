@@ -254,7 +254,7 @@ const StudentFees = () => {
     const quarterlyFee = monthlyFee * 3;
 
     const invoicedTotalAllTime = allStudentInvoices.reduce((s, i) => s + (i.amount || 0), 0);
-    const totalFeesAllTime = invoicedTotalAllTime > 0 ? Math.max(invoicedTotalAllTime, depositAmount + quarterlyFee) : depositAmount + quarterlyFee;
+    const totalFeesAllTime = invoicedTotalAllTime;
 
     const paidFeesAllTime = allStudentInvoices.reduce((s, i) => {
       if (i.status === "paid") return s + (i.paidAmount > 0 ? i.paidAmount : i.amount || 0);
@@ -268,12 +268,17 @@ const StudentFees = () => {
     let pendingFees = pendingFeesAllTime;
     let studentInvoices = allStudentInvoices;
 
-    const isOverdue = allStudentInvoices.some(
-      i => i.status !== "paid" && new Date(i.dueDate) < new Date()
-    );
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const isOverdue = allStudentInvoices.some((i) => {
+      if (i.status === "paid" || !i.dueDate) return false;
+      const d = new Date(i.dueDate);
+      d.setHours(0, 0, 0, 0);
+      return d < todayStart;
+    });
 
     let status;
-    if (monthlyFee === 0 && allStudentInvoices.length === 0) {
+    if (allStudentInvoices.length === 0) {
       status = "no_invoice";
     } else if (pendingFeesAllTime <= 0) {
       status = "paid";
